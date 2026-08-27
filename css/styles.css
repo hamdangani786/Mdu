@@ -1,0 +1,509 @@
+/* Mdu airlines — flat, minimal, premium. No gradients, no shadows. */
+
+:root {
+  --navy: #10233d;
+  --navy-soft: #1a3355;
+  --ink: #10233d;
+  --paper: #faf8f4;
+  --paper-alt: #f1ede4;
+  --line: #dcd6c8;
+  --muted: #5b6472;
+  --accent: #c07830;
+  --accent-ink: #ffffff;
+  --white: #ffffff;
+
+  --max-width: 1120px;
+  --gap: 24px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+
+p { margin: 0; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin-top: 12px;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-accent:hover { background: #a8681f; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-ghost:hover { border-color: #fff; }
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo span { color: var(--accent); font-weight: 400; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.main-nav a:hover { color: var(--accent); }
+
+.nav-cta {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  font-weight: 600;
+}
+
+.nav-cta:hover { background: #a8681f; color: var(--accent-ink) !important; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  background: var(--navy);
+  color: var(--white);
+  overflow: hidden;
+  padding: 120px 0 140px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-bg svg { width: 100%; height: 100%; }
+
+.hero-globe { fill: var(--navy-soft); }
+
+.hero-lines path,
+.hero-lines line,
+.hero-lines ellipse {
+  stroke: rgba(255, 255, 255, 0.18);
+}
+
+.route-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.hero-route circle { fill: var(--accent); }
+
+.hero-plane { fill: rgba(255, 255, 255, 0.5); }
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  margin-bottom: 18px;
+}
+
+.slogan {
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  margin-bottom: 44px;
+  max-width: 560px;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Route strip */
+
+.route-strip {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.route-strip h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 16px; }
+
+.route-strip p {
+  color: var(--muted);
+  max-width: 640px;
+  margin-bottom: 36px;
+}
+
+.city-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.city-list li {
+  font-size: 0.95rem;
+  padding-left: 18px;
+  position: relative;
+  color: var(--ink);
+}
+
+.city-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* Fleet */
+
+.fleet { padding: 90px 0; background: var(--paper-alt); border-bottom: 1px solid var(--line); }
+
+.fleet h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  margin-top: 44px;
+}
+
+.fleet-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 40px;
+}
+
+.fleet-icon {
+  width: 140px;
+  height: auto;
+  fill: var(--navy);
+  margin-bottom: 28px;
+}
+
+.fleet-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+
+.fleet-card p { color: var(--muted); }
+
+/* Fares */
+
+.fares { padding: 90px 0; }
+
+.fares h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.fares-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin-top: 44px;
+}
+
+.fare-card {
+  border: 1px solid var(--line);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fare-card h3 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.fare-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.fare-terms {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+}
+
+.fare-card ul { display: flex; flex-direction: column; gap: 8px; }
+
+.fare-card li {
+  font-size: 0.92rem;
+  padding-left: 16px;
+  position: relative;
+  color: var(--ink);
+}
+
+.fare-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+/* Mduduzi suite */
+
+.suite {
+  padding: 100px 0;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.suite-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+}
+
+.suite h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 18px; }
+
+.suite-lead {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.suite-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.suite-features li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.suite-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+.suite .fare-price { color: var(--white); font-size: 1.9rem; }
+
+.suite .fare-terms { color: rgba(255, 255, 255, 0.6); }
+
+.suite-visual {
+  border: 1px solid var(--accent);
+  padding: 32px;
+}
+
+.suite-visual svg rect,
+.suite-visual svg circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+}
+
+.suite-figure { stroke: var(--accent) !important; }
+
+.suite-caption {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* CTA */
+
+.cta {
+  padding: 110px 0;
+  text-align: center;
+  background: var(--paper-alt);
+}
+
+.cta h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-bottom: 14px; }
+
+.cta p { color: var(--muted); margin-bottom: 34px; font-size: 1.05rem; }
+
+/* Footer */
+
+.site-footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 56px 0 40px;
+}
+
+.footer-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.site-footer .logo { color: var(--white); }
+
+.footer-slogan { font-style: italic; color: rgba(255, 255, 255, 0.6); }
+
+.footer-nav { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+.footer-nav a { font-size: 0.9rem; }
+
+.footer-nav a:hover { color: var(--accent); }
+
+.footer-fine { font-size: 0.78rem; margin-top: 18px; color: rgba(255, 255, 255, 0.4); }
+
+/* Responsive */
+
+@media (max-width: 880px) {
+  .fares-grid { grid-template-columns: repeat(2, 1fr); }
+  .suite-inner { grid-template-columns: 1fr; gap: 40px; }
+  .suite-visual { max-width: 360px; margin: 0 auto; }
+}
+
+@media (max-width: 720px) {
+  .main-nav {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 24px 20px;
+    transform: translateY(-140%);
+    transition: transform 0.2s ease;
+  }
+
+  .main-nav.open { transform: translateY(0); }
+
+  .main-nav a {
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-cta {
+    margin-top: 12px;
+    text-align: center;
+    border-bottom: none !important;
+  }
+
+  .nav-toggle { display: flex; }
+
+  .fleet-grid { grid-template-columns: 1fr; }
+  .fares-grid { grid-template-columns: 1fr; }
+
+  .hero { padding: 90px 0 100px; }
+}
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 18px; }
+  .city-list { gap: 10px 22px; }
+}
